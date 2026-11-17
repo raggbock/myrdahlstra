@@ -92,6 +92,9 @@
   "url": {{ site.url | dump | safe }},
   "email": {{ site.mejl | dump | safe }},
   "image": {{ (site.url + '/assets/foto/' + site.delbild) | dump | safe }},
+  {%- if site.instagram %}
+  "sameAs": [{{ ('https://www.instagram.com/' + site.instagram + '/') | dump | safe }}],
+  {%- endif %}
   "founder": { "@type": "Person", "name": {{ site.innehavare | dump | safe }} },
   "address": {
     "@type": "PostalAddress",

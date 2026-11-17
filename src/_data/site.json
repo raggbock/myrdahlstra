@@ -5,6 +5,8 @@
   "rubrik": "Myrdahls Trä, handgjorda skärbrädor i ändträ från Stora Mellösa",
   "katalogtitel": "SORTIMENTSKATALOG · HÖSTEN 2026",
   "mejl": "sebastian.myrdahl@gmail.com",
+  "//instagram": "Kontonamnet på Instagram, utan snabel-a. Länkas i sidfoten och anges som sameAs i startsidans strukturerade data. Töm raden så försvinner båda.",
+  "instagram": "myrdahlstra",
   "ort": "Stora Mellösa",
   "signatur": "Sebastian, Stora Mellösa",
   "url": "https://myrdahlstra.se",
