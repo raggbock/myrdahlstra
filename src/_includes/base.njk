@@ -51,7 +51,8 @@
       {% include "sidfot.njk" %}
     </div>
   </div>
-  {% if konfigurator %}<script src="{{ '/assets/konfigurator.js' | version }}"></script>{% endif %}
+  {% if konfigurator %}<script src="{{ '/assets/konfigurator.js' | version }}"></script>
+  <script defer src="{{ '/assets/uppgifter.js' | version }}"></script>{% endif %}
   {% if forstora %}{% include "forstoring.njk" %}
   <script defer src="{{ '/assets/forstora.js' | version }}"></script>{% endif %}
   {#- Klickräkningen till panelens värmekarta, utan kakor. Skriptet gör

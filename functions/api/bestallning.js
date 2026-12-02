@@ -8,6 +8,11 @@
  * Notisen ar det viktiga. Misslyckas bekraftelsen loggas det men kunden
  * skickas anda till tacksidan, for bestallningen har ju kommit fram.
  *
+ * Innan nagot mejlas sparas forfragan i D1 (bindning KLICK, tabellen
+ * forfragan i db/forfragan.sql) med status ny, och far sedan status mejlad
+ * eller misslyckad. Gar mejlet inte fram finns forfragan alltsa kvar.
+ * Databasen far aldrig stoppa utskicket: svarar den inte skickas mejlet anda.
+ *
  * Ligger som en Pages Function, alltsa samma doman som sajten. Ingen egen
  * Worker, ingen CORS, en enda deploy.
  *
@@ -25,6 +30,32 @@ import { STANDARD_MOTTAGARE, STANDARD_AVSANDARE, ForStorKropp, lasFormular, svar
   from '../../lib/sidsvar.mjs';
 
 const MAX_KROPP = 32 * 1024; // en bestallning ar text, inget mer behovs
+
+/* ---------- sparad kopia i D1 (tabellen forfragan, db/forfragan.sql) ---------- */
+
+// Ger radens id, eller null om databasen saknas eller inte svarar
+async function spara(db, falt) {
+  if (!db) return null;
+  try {
+    const sparas = Object.fromEntries(Object.entries(falt).filter(([k]) => k !== '_gotcha'));
+    const rad = await db.prepare(
+      "INSERT INTO forfragan (tid, amne, falt, status) VALUES (?, ?, ?, 'ny') RETURNING id"
+    ).bind(new Date().toISOString().slice(0, 19) + 'Z', falt._subject || 'Förfrågan', JSON.stringify(sparas)).first();
+    return rad ? rad.id : null;
+  } catch (e) {
+    console.error('Förfrågan kunde inte sparas: ' + e.message);
+    return null;
+  }
+}
+
+async function satStatus(db, id, status) {
+  if (!db || id == null) return;
+  try {
+    await db.prepare('UPDATE forfragan SET status = ? WHERE id = ?').bind(status, id).run();
+  } catch (e) {
+    console.error('Förfrågans status kunde inte sättas: ' + e.message);
+  }
+}
 
 /* ---------- endpoint ---------- */
 
@@ -72,12 +103,18 @@ export async function onRequestPost(context) {
       mottagare, 503);
   }
 
+  // Spara forfragan innan nagot mejlas, sa den finns kvar aven om mejlet
+  // inte gar fram. Databasen far aldrig stoppa sjalva utskicket.
+  const id = await spara(env.KLICK, falt);
+
   // Notisen forst. Gar den inte fram har bestallningen inte kommit fram,
   // och da ska kunden veta det.
   try {
     await skickaMejl(env.RESEND_API_KEY, notisbrev(falt, avsandare, mottagare));
+    await satStatus(env.KLICK, id, 'mejlad');
   } catch (e) {
     console.error('Notis till Sebastian misslyckades: ' + e.message);
+    await satStatus(env.KLICK, id, 'misslyckad');
     return svarssida('Kunde inte skicka',
       'Beställningen gick inte fram just nu. Mejla gärna i stället, jag svarar lika snabbt.',
       mottagare, 502);

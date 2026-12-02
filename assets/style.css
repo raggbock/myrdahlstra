@@ -2269,3 +2269,33 @@ textarea {
 .omdomen__kontroll {
   max-width: 640px;
 }
+
+/* ---------- Fält som saknas vid tryck på skicka (assets/uppgifter.js) ---------- */
+
+.saknas {
+  margin: 12px 0 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--rost);
+  background: var(--kort);
+  color: var(--rost);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.saknas[hidden] {
+  display: none;
+}
+
+.saknas--mork {
+  margin: 0 0 12px 0;
+  background: #3a2119;
+  border-color: #a8654f;
+  color: #e8c3b3;
+}
+
+input[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--rost);
+  box-shadow: inset 0 0 0 1px var(--rost);
+}

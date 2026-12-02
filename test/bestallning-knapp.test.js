@@ -54,5 +54,5 @@ test('skissraden har en riktig skicka-knapp i byggarens formulär', async () => 
 test('panelens knapp ligger i en egen fot som kan klistras mot underkanten', async () => {
   const form = await byggaren();
   const panel = form.slice(form.indexOf('<aside'));
-  assert.match(panel, /<div class="summering__skicka">\s*<button class="knapp knapp--ljus" type="submit">Skicka förfrågan<\/button>/);
+  assert.match(panel, /<div class="summering__skicka">\s*(<p class="saknas[^"]*"[^>]*><\/p>\s*)?<button class="knapp knapp--ljus" type="submit">Skicka förfrågan<\/button>/);
 });

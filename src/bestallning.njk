@@ -139,6 +139,8 @@ eleventyComputed:
         <label class="dold" for="kontakt">Mejl eller telefon</label>
         <input type="text" id="kontakt" name="Mejl eller telefon" placeholder="Mejl eller telefon" autocomplete="email" required>
       </div>
+      {#- Fylls av assets/uppgifter.js när något saknas vid tryck på skicka -#}
+      <p class="saknas" data-saknas role="alert" hidden></p>
       <label class="dold" for="meddelande">Meddelande</label>
       <textarea id="meddelande" name="Meddelande" placeholder="Meddelande, till exempel egna mått eller önskemål om mönster"></textarea>
     </fieldset>
@@ -220,6 +222,7 @@ eleventyComputed:
       {#- Foten klistras mot skärmens underkant på bred skärm, så knappen syns
           även när panelen är högre än fönstret. Se .summering__skicka. -#}
       <div class="summering__skicka">
+        <p class="saknas saknas--mork" data-saknas aria-hidden="true" hidden></p>
         <button class="knapp knapp--ljus" type="submit">Skicka förfrågan</button>
       </div>
       {%- else %}
@@ -263,6 +266,7 @@ eleventyComputed:
     {%- if site.formEndpoint %}
     <input type="hidden" name="_subject" value="Meddelande från hemsidan">
     <input type="text" name="_gotcha" class="dold" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="saknas" data-saknas role="alert" hidden></p>
     <div class="knapp-grupp knapp-grupp--smal">
       <button class="knapp" type="submit">Skicka meddelande</button>
       <p class="smatext">eller mejla <a href="mailto:{{ site.mejl }}">{{ site.mejl }}</a></p>

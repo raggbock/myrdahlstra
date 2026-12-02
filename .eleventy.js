@@ -37,6 +37,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy('assets/favicon.png');
   eleventyConfig.addPassthroughCopy('assets/style.css');
   eleventyConfig.addPassthroughCopy('assets/konfigurator.js');
+  eleventyConfig.addPassthroughCopy('assets/uppgifter.js');
   eleventyConfig.addPassthroughCopy('assets/klick.js');
   eleventyConfig.addPassthroughCopy('assets/forstora.js');
   eleventyConfig.addPassthroughCopy('assets/omdomesfoto.js');
