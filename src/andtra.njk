@@ -8,6 +8,7 @@ eleventyComputed:
   sidbeskrivning: "Fibrerna står på högkant, så kniven glider ned mellan dem. Följ en ändträbräda från rå planka till oljad yta i {{ process.steg.length }} foton från verkstaden i {{ site.ort }}."
 ---
 {% from "bild.njk" import bild %}
+{% from "postkort.njk" import postkort %}
 
 <div class="bestall__intro">
   <h1 class="bestall__titel"><span class="nr">Varför</span> ändträ</h1>
@@ -27,22 +28,23 @@ eleventyComputed:
   <p>Det gör också att ytan håller sig jämnare, och en jämn yta är lättare att hålla ren.</p>
 
   {#- Sidan är sajtens mest visade i Google men gav nästan inga klick vidare
-      till brädorna. Listan räknas fram ur products.json, så att den aldrig
-      pekar på något som är sålt. -#}
+      till brädorna: en textlista utan foton fick 4 klick på två månader.
+      Brädorna visas därför som katalogkort med foto och pris, här och en
+      gång till sist på sidan. Urvalet räknas fram ur products.json, så att
+      det aldrig pekar på något som är sålt. -#}
   {%- set andtrabrador = products | tillSalu | titelMed('ändträ') %}
   {%- set langtrabrador = products | tillSalu | titelMed('långträ') %}
-  <h2 class="text__rubrik">Ändträ i katalogen just nu</h2>
+  {%- macro andtrakort() %}
   {%- if andtrabrador.length %}
-  <ul class="vidarelista">
+  <div class="poster poster--spalt">
     {%- for a in andtrabrador %}
-    <li class="leader">
-      <a href="/brada/{{ a.slug }}/"><span class="nr">N:o {{ a.nr }}.</span> {{ a.titel }}</a>
-      <span class="leader__linje"></span>
-      <span class="vidarelista__pris">{{ a.pris | pris }}</span>
-    </li>
+    {{ postkort(a) }}
     {%- endfor %}
-  </ul>
+  </div>
   {%- endif %}
+  {%- endmacro %}
+  <h2 class="text__rubrik">Ändträ i katalogen just nu</h2>
+  {{ andtrakort() }}
   <p>Vill du välja mönster, träslag och storlek själv går det att <a href="/bestallning/">bygga en efter mått</a>, från {{ franpris | pris }}.</p>
 
   <h2 class="text__rubrik">Så uppstår mönstret</h2>
@@ -125,8 +127,13 @@ eleventyComputed:
   <h2 class="text__rubrik">Skötsel, kort</h2>
   <p>Handdiska med milt diskmedel och låt brädan torka stående, så att luften kommer åt båda sidorna. Aldrig i diskmaskin, värmen och vattnet spränger limfogarna. Olja in när ytan börjar kännas torr och ljus, hur ofta beror på hur mycket du använder den. En burk träbalsam följer med varje bräda.</p>
 
+  {%- if andtrabrador.length %}
+  <h2 class="text__rubrik">Ändträbrädorna som finns att köpa</h2>
+  {{ andtrakort() }}
+  {%- endif %}
+
   <div class="knapp-grupp knapp-grupp--smal">
-    <a class="knapp" href="/#sortimentet">Se brädorna i katalogen</a>
+    <a class="knapp" href="/#sortimentet">Se hela katalogen</a>
     <p class="smatext">eller <a href="/bestallning/">bygg en egen efter mått</a></p>
   </div>
 

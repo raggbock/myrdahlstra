@@ -974,6 +974,27 @@ img {
   margin: 6px 0 22px 0;
 }
 
+/* Katalogkorten i en textspalt, som i ändträguiden: ett kort per rad,
+   eftersom spalten är 660 px och rutnätets två kolumner inte ryms. Styckena
+   i korten ska se ut som på startsidan och inte ärva textspaltens mått. */
+.poster--spalt {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  margin: 10px 0 26px 0;
+}
+
+.text .post__text {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.text .post__matt {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: -4px 0 0;
+}
+
 .vidarelista__pris {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

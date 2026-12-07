@@ -42,6 +42,24 @@ test('guiden länkar till varje ändträbräda som går att köpa, med pris', as
   }
 });
 
+/*
+ * Textlistan utan foton fick 4 klick på två månader. Brädorna visas därför
+ * som katalogkort med foto, direkt efter inledningen och en gång till sist.
+ */
+test('guiden visar ändträbrädorna som katalogkort med foto, två gånger', async () => {
+  const html = await guiden();
+  const andtra = Sortiment.tillSalu(PRODUKTER).filter(arAndtra);
+  assert.equal((html.match(/<article class="post"/g) || []).length, andtra.length * 2);
+  for (const p of andtra) {
+    const lankar = html.split('href="/brada/' + p.slug + '/"').length - 1;
+    assert.equal(lankar, 2, p.slug + ' ska stå i båda raderna');
+    if (p.bilder && p.bilder.length) {
+      assert.ok(html.includes('alt="' + p.titel + '"'), 'foto saknas för ' + p.slug);
+    }
+  }
+  assert.ok(!html.includes('vidarelista'), 'textlistan ska vara ersatt');
+});
+
 test('guiden länkar aldrig till en såld bräda', async () => {
   const html = await guiden();
   for (const p of PRODUKTER.filter((p) => p.sald)) {
