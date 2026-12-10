@@ -65,14 +65,43 @@
     }
 
     var data = el ? beskriv(el) : { mal: '', till: '' };
-    data.sida = location.pathname;
-    data.lage = window.innerWidth <= 720 ? 'mobil' : 'dator';
     // Tangentbordsklick har ingen plats på sidan, de räknas bara i listan.
     if (e.detail > 0) {
       data.x = Math.round((e.clientX - r.left) / r.width * 1000) / 1000;
       data.y = Math.round(e.clientY - r.top);
     }
+    skicka(data);
+  }, { capture: true, passive: true });
+
+  // Ett klick på skicka-knappen säger inte att formuläret gick iväg: webbläsaren
+  // stoppar det om ett obligatoriskt fält är tomt. Därför räknas två saker till,
+  // utan plats på sidan: vilket fält som stoppade, och att formuläret skickades.
+
+  // invalid kommer en gång per ogiltigt fält. Bara det första räknas, det är
+  // det fält webbläsaren visar för besökaren.
+  var stoppat = false;
+  document.addEventListener('invalid', function (e) {
+    if (stoppat || !e.target.tagName) return;
+    stoppat = true;
+    setTimeout(function () { stoppat = false; }, 0);
+    skicka({ mal: beskriv(e.target).mal.replace(/^fält: /, 'stoppat: '), till: '' });
+  }, true);
+
+  // I bubbelfasen har formulärets egna skript redan kört. Har något av dem
+  // stoppat utskicket (som fotouppladdningen gör innan den skickar själv) gick
+  // ingenting iväg, och då räknas det inte.
+  document.addEventListener('submit', function (e) {
+    if (e.defaultPrevented) return;
+    var knapp = e.submitter ? text(e.submitter) : '';
+    var namn = knapp || e.target.id || e.target.className || 'formulär';
+    skicka({ mal: ('skickat: ' + namn).slice(0, 80), till: '' });
+  });
+
+  function skicka(data) {
+    if (skickade >= MAX_PER_SIDA) return;
+    data.sida = location.pathname;
+    data.lage = window.innerWidth <= 720 ? 'mobil' : 'dator';
     skickade += 1;
     navigator.sendBeacon('/api/klick', JSON.stringify(data));
-  }, { capture: true, passive: true });
+  }
 })();
