@@ -18,7 +18,8 @@
       "andtraskarbrada-massiv-ek-1.jpg"
     ],
     "lapp": "",
-    "sald": false
+    "sald": true,
+    "saldDatum": "2026-12-12"
   },
   {
     "nr": 2,
@@ -48,7 +49,7 @@
     "kategori": "skarbrador",
     "kort": "Ändträ i rutmönster med en saftränna fräst längs kanten. Kraftig bräda, oljad och klar.",
     "beskrivning": "Stavar limmas till en platta som sågas i rader, och raderna vänds på ända och limmas om i rutmönster. Fibrerna står därmed på högkant, så kniven skär mellan fibrerna i stället för av dem. Det skonar eggen och gör att ytan läker med tiden. Längs kanten löper en fräst saftränna som fångar upp kött- och fruktsaft, så den inte rinner ut på bänken. Oljad med livsmedelsklassad paraffinolja och klar att användas direkt.",
-    "pris": 1800,
+    "pris": 1500,
     "spec": {
       "Mått": "45 × 24 × 4 cm",
       "Mönster": "Rutmönster, ändträ",
@@ -69,7 +70,7 @@
     "kategori": "skarbrador",
     "kort": "Ek och lönn förskjutna rad för rad som skiften i en mur. Kraftig bräda i ändträ, oljad och klar.",
     "beskrivning": "Stavar av ek och lönn limmas till en platta som sågas i rader. När raderna limmas om förskjuts varje rad en bit mot den förra, precis som skiften i en mur, och det är där mönstret kommer ifrån. Fibrerna står på högkant, så kniven skär mellan dem i stället för av dem. Det skonar eggen och gör att ytan läker med tiden. Oljad med livsmedelsklassad paraffinolja och klar att användas direkt.",
-    "pris": 2000,
+    "pris": 1500,
     "spec": {
       "Mått": "36 × 31 × 4 cm",
       "Träslag": "Ek och lönn, ändträ",
@@ -156,7 +157,7 @@
     "kategori": "skarbrador",
     "kort": "Stor och tung bräda i ändträ, fem centimeter tjock, med ränder av ek, lönn och valnöt längs hela brädan.",
     "beskrivning": "Stavar av ek, lönn och valnöt i olika bredd limmas till en platta som sågas i rader. Raderna vänds på ända och limmas om rakt mot varandra, så att varje träslag bildar en rand genom hela brädan. Fibrerna står på högkant, så kniven skär mellan dem i stället för av dem. Det skonar eggen och gör att ytan läker med tiden. Fem centimeter tjock, en bräda som ligger still på bänken och tål att stå framme. Detta är det enda exemplaret. Oljad med livsmedelsklassad paraffinolja och klar att användas direkt.",
-    "pris": 2850,
+    "pris": 2500,
     "spec": {
       "Mått": "51 × 30,5 × 5 cm",
       "Träslag": "Ek, lönn och valnöt, ändträ",
