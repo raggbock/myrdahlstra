@@ -194,7 +194,8 @@
     ],
     "lapp": "",
     "pabestallning": false,
-    "sald": false,
+    "sald": true,
+    "saldDatum": "2026-12-12",
     "frakt": "liten"
   },
   {
@@ -216,7 +217,8 @@
     ],
     "lapp": "",
     "pabestallning": false,
-    "sald": false,
+    "sald": true,
+    "saldDatum": "2026-12-12",
     "frakt": "liten"
   },
   {
@@ -238,7 +240,8 @@
     ],
     "lapp": "",
     "pabestallning": false,
-    "sald": false,
+    "sald": true,
+    "saldDatum": "2026-12-12",
     "frakt": "liten"
   },
   {
