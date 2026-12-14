@@ -514,6 +514,72 @@
       '</svg>';
   }
 
+  /* ---------- länk att spara eller dela brädan ---------- */
+
+  /*
+   * Valen som en adress: ?monster=mursten&tra=ek-lonn-valnot&matt=5032&ranna=ja.
+   * Bara de träslag mönstret använder följer med, så länken säger samma sak
+   * som skissen. Inget i länken säger något om den som byggde brädan.
+   */
+  function tillLank(val) {
+    var n = normalisera(val);
+    var tra = [n.traA, n.traB, n.traC].slice(0, n.monster.platser).map(function (t) {
+      return t.id;
+    });
+    return '?monster=' + n.monster.id +
+      (tra.length ? '&tra=' + tra.join('-') : '') +
+      '&matt=' + n.storlek.id +
+      '&ranna=' + n.ranna.id;
+  }
+
+  function finns(lista, id) {
+    var i;
+    for (i = 0; i < lista.length; i += 1) {
+      if (lista[i].id === id) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /*
+   * Läser tillbaka en adress. Okända värden ger standardvalet för just den
+   * delen, så en trasig eller gammal länk ändå visar en bräda. Saknas allt
+   * brädval i adressen blir svaret null, och då rör sidan ingenting.
+   */
+  function franLank(sok) {
+    var delar = {};
+    String(sok || '').replace(/^\?/, '').split('&').forEach(function (par) {
+      var i = par.indexOf('=');
+      if (i > 0) {
+        try {
+          delar[decodeURIComponent(par.slice(0, i))] = decodeURIComponent(par.slice(i + 1));
+        } catch (e) {
+          // En trasig procentkod hoppas över, resten av länken gäller.
+        }
+      }
+    });
+    if (!delar.monster && !delar.tra && !delar.matt && !delar.ranna) {
+      return null;
+    }
+    var tra = (delar.tra || '').split('-');
+    var val = {
+      monster: STANDARD.monster,
+      traA: STANDARD.traA,
+      traB: STANDARD.traB,
+      traC: STANDARD.traC,
+      storlek: STANDARD.storlek,
+      ranna: STANDARD.ranna ? 'ja' : 'nej'
+    };
+    if (finns(MONSTER, delar.monster)) val.monster = delar.monster;
+    if (finns(TRASLAG, tra[0])) val.traA = tra[0];
+    if (finns(TRASLAG, tra[1])) val.traB = tra[1];
+    if (finns(TRASLAG, tra[2])) val.traC = tra[2];
+    if (finns(STORLEKAR, delar.matt)) val.storlek = delar.matt;
+    if (finns(RANNA, delar.ranna)) val.ranna = delar.ranna;
+    return val;
+  }
+
   var api = {
     DEFINITIONER: {
       traslag: TRASLAG,
@@ -525,7 +591,9 @@
     berakna: berakna,
     formatera: formatera,
     sammanfatta: sammanfatta,
-    rita: rita
+    rita: rita,
+    tillLank: tillLank,
+    franLank: franLank
   };
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -657,8 +725,73 @@
       }
     }
 
-    form.addEventListener('change', uppdatera);
+    // En delad länk väljer samma bräda innan den ritas upp första gången.
+    var delad = franLank(window.location.search);
+    if (delad) {
+      valj('Mönster', delad.monster);
+      valj('Träslag', delad.traA);
+      valj('Andra träslaget', delad.traB);
+      valj('Träslag i bruket', delad.traC);
+      valj('Storlek', delad.storlek);
+      valj('Saftränna', delad.ranna);
+    }
+
+    function valj(namn, id) {
+      var falt = form.querySelectorAll('input[name="' + namn + '"]');
+      var i;
+      for (i = 0; i < falt.length; i += 1) {
+        if (falt[i].getAttribute('data-id') === id) {
+          falt[i].checked = true;
+        }
+      }
+    }
+
+    function adress() {
+      return window.location.origin + window.location.pathname + tillLank(las());
+    }
+
+    // Adressen följer valen, så ett bokmärke eller en omladdning behåller brädan.
+    // Först när kunden ändrar något: den som bara tittar slipper en lång adress.
+    function foljAdress() {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', tillLank(las()) + window.location.hash);
+      }
+    }
+
+    form.addEventListener('change', function () {
+      uppdatera();
+      foljAdress();
+    });
     uppdatera();
+
+    var delning = form.querySelector('[data-delning]');
+    var delaknapp = form.querySelector('[data-dela]');
+    var delasvar = form.querySelector('[data-delasvar]');
+    if (delning && delaknapp) {
+      delning.hidden = false;
+      delaknapp.addEventListener('click', function () {
+        var url = adress();
+        var svar = function (text) {
+          if (delasvar) delasvar.textContent = text;
+        };
+        if (navigator.share) {
+          navigator.share({ title: 'Min skärbräda från Myrdahls Trä', url: url }).catch(function () {});
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(
+            function () {
+              svar('Länken är kopierad. Skicka den till någon, eller spara den och fortsätt senare.');
+            },
+            function () {
+              svar('Kopiera adressen i adressfältet, den visar din bräda.');
+            }
+          );
+          return;
+        }
+        svar('Kopiera adressen i adressfältet, den visar din bräda.');
+      });
+    }
   }
 
   /*

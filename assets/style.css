@@ -1303,6 +1303,45 @@ textarea {
   margin: 0;
 }
 
+.summering__prisnot {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--mork-text);
+  font-style: italic;
+  margin: 0;
+}
+
+/* Spara eller dela brädan: en stillsam knapp, förfrågan är huvudsaken. */
+.delning__knapp {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: var(--papper);
+  border: 1px solid var(--mork-punkt);
+  padding: 12px 0;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.delning__knapp:hover,
+.delning__knapp:focus-visible {
+  border-color: var(--mork-lank);
+  color: #fffaee;
+}
+
+.delning__svar {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mork-text);
+  margin: 6px 0 0;
+}
+
+.delning__svar:empty {
+  display: none;
+}
+
 /* ---------- Ruta när formuläret inte är kopplat än ---------- */
 
 .varning {
